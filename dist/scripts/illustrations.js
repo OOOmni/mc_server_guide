@@ -35,7 +35,7 @@ const sprites={
  wrench:['..........####..','.........#wSD#..','........#wSD#...','........#wSD#..#','........#wSS###S#','.......#wwSSSSS#','......#wSSDDD##.','.....#wSS###....','....#wSS#.......','...#wSS#........','..#wSS#.........','.#wSS#..........','#wSS#...........','#SSD#...........','.###............']
 }
 function pixel(id,n=36){
- if(id==='cube')return `<img src="./cube.svg" width="${n}" alt="">`;
+ if(id==='cube')return `<img src="./images/grass-block.svg" width="${n}" alt="">`;
  const ink={'#':'#283b3a',w:'#fffefa',W:'#e0e9e9',S:'#9cadb7',D:'#405363',g:'#74c946',G:'#338244',l:'#aeef65',y:'#ffda57',o:'#efa229',b:'#99592c',O:'#6f421e',r:'#d95528',R:'#fd7552',c:'#67ebde',t:'#20aaad',B:'#29598e',u:'#649bed',U:'#4080ca',d:'#38846f'}
  const lines=sprites[id]||sprites.gear, shapes={};
  lines.forEach((row,y)=>[...row].forEach((c,x)=>{if(ink[c])shapes[c]=(shapes[c]||'')+'M'+x+' '+y+'h1v1h-1z'}))

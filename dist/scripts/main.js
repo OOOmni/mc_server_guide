@@ -5,9 +5,6 @@ function fmt(t){return esc(t).replace(/~([^~\n]+)~/g,'<code>$1</code>').replace(
 const num=i=>String(i).padStart(2,'0');
 const main=$('#main'), searchDlg=$('#search'), drawer=$('#drawer'), confirmDlg=$('#confirm');
 const navs=[['home','首页'],['guide','开服教程'],['ref','知识库'],['tools','实用工具'],['trouble','故障排查']];
-const toolDefs=[
- ['hardware','server','配置推荐器','估算 CPU、内存、硬盘和网络需求。'],['cost','cash','费用计算器','估算每月开销和首年总价。'],['java','java','Java 版本查询','根据游戏版本选择 Java 运行环境。'],['start','console','启动参数生成器','生成匹配服务端类型的启动配置。'],['properties','file','配置文件生成器','填写表单，下载 server.properties。'],['commands','book','命令速查表','按操作环境查找常用命令。'],['diagnose','wrench','故障诊断','按现象排查并定位下一步。'],['checklist','check','开服检查清单','开放服务器前逐项核对。']
-];
 let state={done:{},checks:{},route:'cmd',last:0,lastStep:0},storage=true;
 try{Object.assign(state,JSON.parse(localStorage.getItem('workshop.v1')||'{}'))}catch{storage=false}
 function save(){try{localStorage.setItem('workshop.v1',JSON.stringify(state))}catch{storage=false;toast('当前浏览器未允许本地保存，仅本次阅读有效')}}
@@ -35,7 +32,7 @@ function home(){
  let startId=state.last||chapters.find(x=>!complete(x))?.id||1;
  const faq=[['为什么朋友连不上我的服务器？','network'],['Java 版本不匹配怎么办？','java'],['装了模组后启动失败怎么办？','mods'],['服务器卡顿，应该先检查哪里？','lag']];
  return `<div class="wrap home">
- <section class="hero"><img src="./landscape.svg" alt="" class="hero-img"><div class="hero-copy">
+ <section class="hero"><img src="./images/server-landscape.svg" alt="" class="hero-img"><div class="hero-copy">
  <div class="hero-tag">${pixel('sprout',25)} Java 版 1.21.1 <b>·</b> NeoForge</div>
  <h1><span>Minecraft</span> 开服指南</h1><p>从选购云服务器到安装机械动力模组，<br>一步步搭建属于你和朋友的生存服。</p>
  <div class="flex">${began?`<a class="btn primary" href="${state.last?resumelink():'#guide/'+startId}">${ico('pin')}继续上次学习</a><a class="btn" href="#guide/1">${ico('book')}从零开始搭建</a>`:`<a class="btn primary" href="#guide/1">${ico('book')}从零开始搭建</a><a class="btn" href="#tools/checklist">${ico('list')}开服检查清单</a>`}</div>
